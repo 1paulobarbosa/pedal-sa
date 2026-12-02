@@ -1,0 +1,10 @@
+{
+  "name": "@pedal-sa/plugin",
+  "private": true,
+  "type": "module",
+  "description": "PedalSA.asi: the GTA San Andreas plugin (C++, plugin-sdk).",
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "build": "bash ../../scripts/build-plugin.sh"
+  }
+}

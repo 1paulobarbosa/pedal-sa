@@ -1,0 +1,29 @@
+{
+  "name": "pedal-sa",
+  "private": true,
+  "type": "module",
+  "description": "Cadence sensor to GTA San Andreas (PC) bicycle: CJ pedals at the rider's cadence.",
+  "packageManager": "pnpm@10.29.3",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "pnpm --filter @pedal-sa/bridge start",
+    "dev": "pnpm --filter @pedal-sa/bridge dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "build:plugin": "pnpm --filter @pedal-sa/plugin build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^24.10.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}

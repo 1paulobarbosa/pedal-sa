@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+.cache/
+dist/
+build/
+apps/plugin/build/

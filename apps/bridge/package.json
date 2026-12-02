@@ -1,0 +1,19 @@
+{
+  "name": "@pedal-sa/bridge",
+  "private": true,
+  "type": "module",
+  "description": "Reads the cadence sensor and drives the game: UDP to the ASI plugin, or keyboard presses.",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "dev": "node --env-file-if-exists=../../.env --watch src/main.ts --source sim",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "optionalDependencies": {
+    "incyclist-ant-plus": "^0.3.7"
+  }
+}

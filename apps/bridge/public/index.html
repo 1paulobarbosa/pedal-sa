@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pedal SA · painel</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Pedal SA</h1>
+      <p class="sub">Sua cadência real move a bicicleta do CJ.</p>
+    </header>
+
+    <section class="status">
+      <div class="pill" id="sensor-pill">
+        <span class="dot"></span><span id="sensor-text">Carregando…</span>
+      </div>
+      <div class="pill" id="game-pill"><span class="dot"></span><span id="game-text">…</span></div>
+    </section>
+
+    <section class="readouts">
+      <div class="readout">
+        <span class="value" id="rpm">0</span>
+        <span class="unit">rpm</span>
+      </div>
+      <div class="readout">
+        <span class="value" id="kmh">0</span>
+        <span class="unit">km/h</span>
+      </div>
+      <div class="readout small" id="power-box" hidden>
+        <span class="value" id="power">0</span>
+        <span class="unit">watts</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pedalada</h2>
+      <dl class="ride">
+        <div>
+          <dt>Distância</dt>
+          <dd id="distance">0,00 km</dd>
+        </div>
+        <div>
+          <dt>Tempo pedalando</dt>
+          <dd id="moving">0:00</dd>
+        </div>
+        <div>
+          <dt>Cadência média</dt>
+          <dd id="avg-rpm">0 rpm</dd>
+        </div>
+        <div>
+          <dt>Velocidade máxima</dt>
+          <dd id="max-kmh">0 km/h</dd>
+        </div>
+      </dl>
+      <button type="button" class="ghost" id="reset">Zerar pedalada</button>
+    </section>
+
+    <section class="card" id="sensor-card" hidden>
+      <h2>Sensor Bluetooth</h2>
+      <p id="ble-hint">
+        Sensor de cadência (CSC) ou bike com Bluetooth (FTMS). Pedale um pouco para acordar o sensor antes de
+        conectar.
+      </p>
+      <button type="button" id="connect">Conectar sensor</button>
+      <details>
+        <summary>Sem sensor? Simule a cadência</summary>
+        <label class="demo">
+          <input type="range" id="demo-rpm" min="0" max="130" step="1" value="0" />
+          <span id="demo-value">0 rpm</span>
+        </label>
+      </details>
+    </section>
+
+    <section class="card" id="keys-card" hidden>
+      <h2>Teclado</h2>
+      <p>
+        Modo sem plugin: a ponte aperta a tecla de acelerar no ritmo da sua pedalada. Deixe o jogo em foco.
+        Arme só depois de subir na bicicleta. <kbd>F8</kbd> arma e desarma de dentro do jogo.
+      </p>
+      <button type="button" id="arm">Armar teclado</button>
+    </section>
+
+    <section class="card help">
+      <h2>Como jogar</h2>
+      <ol>
+        <li>Deixe esta ponte aberta e o sensor conectado.</li>
+        <li>No GTA San Andreas, suba numa BMX, Bike ou Mountain Bike.</li>
+        <li>Pedale. O CJ acompanha a sua cadência; você só esterça e freia no teclado.</li>
+        <li>No jogo, <kbd>F7</kbd> liga e desliga o plugin.</li>
+      </ol>
+    </section>
+  </body>
+</html>
