@@ -1,68 +1,71 @@
 # 🚲 Pedal SA
 
-**Pedale de verdade, ande em San Andreas.** Um sensor de cadência na sua bike mede o ritmo das
-suas pernas, e o CJ pedala no mesmo ritmo no GTA San Andreas (PC). Pedalou mais forte, ele
-acelera. Parou, ele vai no embalo. A subida da Mount Chiliad pesa.
+**Pedal for real, ride through San Andreas.** A cadence sensor on your bike reads how fast your
+legs are turning, and CJ pedals at the same pace in GTA San Andreas (PC). Pedal harder and he
+speeds up. Stop and he coasts. The climb up Mount Chiliad hurts.
 
 [![ci](https://github.com/1paulobarbosa/pedal-sa/actions/workflows/ci.yml/badge.svg)](https://github.com/1paulobarbosa/pedal-sa/actions/workflows/ci.yml)
 ![Node 24](https://img.shields.io/badge/node-24-5fa04e)
 ![GTA SA 1.0 US](https://img.shields.io/badge/GTA%20SA-1.0%20US-f2994a)
-![Windows](https://img.shields.io/badge/jogo-Windows-0078d4)
-[![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
+![Windows](https://img.shields.io/badge/game-Windows-0078d4)
+[![license MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![O painel da ponte: cadência, velocidade, pedalada e conexão do sensor](docs/assets/painel.png)
+![The bridge dashboard: cadence, speed, ride stats and sensor connection](docs/assets/painel.png)
 
-## Como funciona
+## How it works
 
 ```mermaid
 flowchart LR
-    S["Sensor de cadência<br/>(Bluetooth ou ANT+)"] --> B["Ponte no PC<br/>painel em localhost:47821"]
-    B -- "UDP, 20x por segundo" --> P["PedalSA.asi<br/>dentro do gta_sa.exe"]
-    P --> CJ(("CJ pedala<br/>no seu ritmo"))
-    B -. "modo teclado" .-> W["tecla W"]
+    S["Cadence sensor<br/>(Bluetooth or ANT+)"] --> B["Bridge on the PC<br/>dashboard at localhost:47821"]
+    B -- "UDP, 20 times a second" --> P["PedalSA.asi<br/>inside gta_sa.exe"]
+    P --> CJ(("CJ pedals<br/>at your pace"))
+    B -. "keyboard mode" .-> W["W key"]
     W -.-> CJ
 ```
 
-1. **O sensor** manda a cadência. Pode ser um sensor de pedivela Bluetooth (CooSpo, Magene, Garmin…),
-   uma bike com Bluetooth (FTMS) ou um sensor ANT+ com pendrive USB.
-2. **A ponte** roda no PC: conecta no sensor pelo próprio Chrome, transforma rpm em velocidade com
-   uma marcha virtual (90 rpm ≈ 31 km/h) e conta a distância e o tempo da pedalada.
-3. **O plugin** roda dentro do jogo: quando o CJ está numa bicicleta, segura o pedal para as pernas
-   mexerem e ajusta a velocidade da bike para a da sua cadência. Você esterça e freia no teclado.
+1. **The sensor** sends your cadence. It can be a Bluetooth crank sensor (CooSpo, Magene,
+   Garmin…), a Bluetooth smart bike or trainer (FTMS), or an ANT+ sensor with a USB stick.
+2. **The bridge** runs on the PC. It connects to the sensor through Chrome itself, turns rpm into
+   speed with a virtual gear (90 rpm ≈ 31 km/h), and tracks the distance and time of your ride.
+3. **The plugin** runs inside the game. When CJ is on a bicycle, it holds the pedal input so his
+   legs move, and it matches the bike's speed to your cadence. You steer and brake with the
+   keyboard.
 
-## O que tem de bom
+## Highlights
 
-- **Sem driver de Bluetooth.** O sensor conecta pelo Web Bluetooth do Chrome ou do Edge. Nada de
-  módulo nativo para instalar.
-- **A física continua sendo do jogo.** O plugin só mexe na velocidade para frente: curva, queda,
-  batida e gravidade continuam iguais.
-- **Ladeira pesa.** Numa subida de 10% você anda 15% mais devagar com a mesma cadência. Na descida,
-  a gravidade pode passar da velocidade das pernas.
-- **Freio é seu.** Enquanto você segura o freio, o plugin não interfere.
-- **HUD no jogo.** Cadência e velocidade no alto da tela. F7 liga e desliga.
-- **Modo teclado.** Sem plugin (ou na Definitive Edition), a ponte aperta o W no ritmo da pedalada.
-- **Sem sensor também dá.** Um simulador e um controle no painel para testar tudo sem hardware.
+- **No Bluetooth driver.** The sensor connects through Web Bluetooth in Chrome or Edge. There is
+  no native module to install.
+- **The physics stay the game's.** The plugin only touches forward speed: turning, falls, crashes
+  and gravity work as usual.
+- **Hills are hard.** On a 10% climb you ride 15% slower at the same cadence. On the way down,
+  gravity can carry you faster than your legs.
+- **You own the brake.** While you hold the brake, the plugin stays out of the way.
+- **In-game HUD.** Cadence and speed at the top of the screen. F7 turns it on and off.
+- **Keyboard mode.** Without the plugin (or on the Definitive Edition), the bridge presses W in
+  time with your pedaling.
+- **Works without a sensor too.** A simulator and a slider in the dashboard let you test
+  everything without hardware.
 
-## Do que você precisa
+## What you need
 
-| Item       | Detalhe                                                                                                                                      |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| PC         | Windows 10 ou 11, com Bluetooth (ou um pendrive ANT+)                                                                                        |
-| Jogo       | GTA San Andreas **clássico, versão 1.0 US**. A versão da Steam ou da Rockstar Launcher precisa passar por um downgrader para a 1.0 US antes. |
-| ASI Loader | [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), instalado conforme o README dele para o GTA SA                     |
-| Node.js    | [versão 24](https://nodejs.org), no PC onde o jogo roda                                                                                      |
-| Sensor     | Cadência Bluetooth (CSC), bike com Bluetooth (FTMS) ou ANT+ com pendrive                                                                     |
+| Item       | Details                                                                                                                     |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| PC         | Windows 10 or 11, with Bluetooth (or an ANT+ USB stick)                                                                     |
+| Game       | **Classic** GTA San Andreas, **version 1.0 US**. The Steam or Rockstar Launcher version must be downgraded to 1.0 US first. |
+| ASI Loader | [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), installed for GTA SA as its README describes      |
+| Node.js    | [Version 24](https://nodejs.org), on the PC that runs the game                                                              |
+| Sensor     | Bluetooth cadence sensor (CSC), Bluetooth smart bike (FTMS) or ANT+ with a USB stick                                        |
 
-## Instalação
+## Installation
 
-**1. Pegue o plugin.** Baixe `PedalSA.asi` e `PedalSA.ini` do artefato **PedalSA** da última
-execução do [CI](https://github.com/1paulobarbosa/pedal-sa/actions/workflows/ci.yml), ou compile
-você mesmo (veja [Compilar o plugin](#compilar-o-plugin)).
+**1. Get the plugin.** Download `PedalSA.asi` and `PedalSA.ini` from the **PedalSA** artifact of
+the latest [CI](https://github.com/1paulobarbosa/pedal-sa/actions/workflows/ci.yml) run, or build
+it yourself (see [Build the plugin](#build-the-plugin)).
 
-**2. Instale no jogo.** Copie os dois arquivos para a pasta do GTA (onde fica o `gta_sa.exe`) ou
-para a pasta `scripts`, conforme o seu ASI Loader.
+**2. Install it in the game.** Copy both files to the GTA folder (where `gta_sa.exe` lives) or to
+the `scripts` folder, depending on your ASI Loader setup.
 
-**3. Prepare a ponte.** No PC, com o Node 24 instalado:
+**3. Set up the bridge.** On the PC, with Node 24 installed:
 
 ```powershell
 git clone https://github.com/1paulobarbosa/pedal-sa.git
@@ -71,75 +74,76 @@ corepack enable
 pnpm install
 ```
 
-**4. Ligue a ponte e o sensor.**
+**4. Start the bridge and connect the sensor.**
 
 ```powershell
 pnpm start
 ```
 
-Abra http://localhost:47821 no Chrome ou no Edge, gire o pedivela para acordar o sensor e clique
-em **Conectar sensor**. Deixe essa aba aberta.
+Open http://localhost:47821 in Chrome or Edge, spin the cranks to wake the sensor up, and click
+**Conectar sensor** ("Connect sensor"; the dashboard is in Portuguese for now). Keep that tab
+open.
 
-**5. Pedale.** Abra o GTA, suba numa BMX, Bike ou Mountain Bike e pedale.
+**5. Ride.** Launch GTA, get on a BMX, Bike or Mountain Bike, and pedal.
 
-## No jogo
+## In the game
 
-| Tecla     | O que faz                                                   |
+| Key       | What it does                                                |
 | --------- | ----------------------------------------------------------- |
-| **F7**    | Liga e desliga o plugin ("PEDAL SA LIGADO / DESLIGADO")     |
-| **A / D** | Esterça, como sempre                                        |
-| **S**     | Freia; enquanto você freia, o plugin não mexe na velocidade |
+| **F7**    | Turns the plugin on and off ("PEDAL SA LIGADO / DESLIGADO") |
+| **A / D** | Steer, as usual                                             |
+| **S**     | Brake; while you brake, the plugin leaves the speed alone   |
 
-O que o HUD pode dizer:
+What the HUD can show (the messages are in Portuguese):
 
-| Mensagem                       | Quer dizer                                                                                    |
-| ------------------------------ | --------------------------------------------------------------------------------------------- |
-| `88 RPM   31 KM/H`             | Tudo certo                                                                                    |
-| `PEDAL SA: ABRA A PONTE NO PC` | O plugin não está recebendo nada. A ponte está rodando?                                       |
-| `PEDAL SA: SENSOR SEM SINAL`   | A ponte está ligada, mas o sensor parou. Pedale ou reconecte no painel.                       |
-| `PEDAL SA: PORTA UDP OCUPADA`  | Outro programa usa a porta 47820. Troque `Port` no `PedalSA.ini` e use `--udp-port` na ponte. |
+| Message                        | Meaning                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `88 RPM   31 KM/H`             | All good                                                                                                                 |
+| `PEDAL SA: ABRA A PONTE NO PC` | "Open the bridge on the PC." The plugin is receiving nothing. Is the bridge running?                                     |
+| `PEDAL SA: SENSOR SEM SINAL`   | "Sensor has no signal." The bridge is on, but the sensor stopped. Pedal, or reconnect it.                                |
+| `PEDAL SA: PORTA UDP OCUPADA`  | "UDP port in use." Another program holds port 47820. Change `Port` in `PedalSA.ini` and pass `--udp-port` to the bridge. |
 
-## Configuração
+## Configuration
 
-### Ponte
+### Bridge
 
-Na linha de comando (`pnpm start --source ant`) ou num arquivo `.env` na raiz (modelo em
+On the command line (`pnpm start --source ant`) or in a `.env` file at the repository root (see
 [`.env.example`](.env.example)).
 
-| Flag           | Padrão     | O que é                                                                 |
-| -------------- | ---------- | ----------------------------------------------------------------------- |
-| `--source`     | `browser`  | De onde vem a cadência: `browser` (Bluetooth no painel), `ant` ou `sim` |
-| `--output`     | `plugin`   | Como move o CJ: `plugin` (UDP para o .asi), `keys` (teclado) ou `both`  |
-| `--gear`       | `2.75`     | Marcha virtual, coroa ÷ catraca (44/16). Mais alta = mais rápido        |
-| `--wheel`      | `2.105`    | Circunferência da roda, em metros (700x25c)                             |
-| `--port`       | `47821`    | Porta do painel (só localhost)                                          |
-| `--udp-port`   | `47820`    | Porta do plugin; tem que bater com `Port` no `PedalSA.ini`              |
-| `--ant-device` | o primeiro | Número do sensor ANT+ a seguir                                          |
+| Flag           | Default   | What it is                                                                       |
+| -------------- | --------- | -------------------------------------------------------------------------------- |
+| `--source`     | `browser` | Where cadence comes from: `browser` (Bluetooth in the dashboard), `ant` or `sim` |
+| `--output`     | `plugin`  | How CJ is moved: `plugin` (UDP to the .asi), `keys` (keyboard) or `both`         |
+| `--gear`       | `2.75`    | Virtual gear, chainring ÷ cog (44/16). Higher = faster                           |
+| `--wheel`      | `2.105`   | Wheel circumference in meters (700x25c)                                          |
+| `--port`       | `47821`   | Dashboard port (localhost only)                                                  |
+| `--udp-port`   | `47820`   | Plugin port; must match `Port` in `PedalSA.ini`                                  |
+| `--ant-device` | the first | ANT+ sensor number to follow                                                     |
 
 ### Plugin
 
-No [`PedalSA.ini`](apps/plugin/PedalSA.ini), ao lado do `.asi`:
+In [`PedalSA.ini`](apps/plugin/PedalSA.ini), next to the `.asi`:
 
-| Chave                     | Padrão | O que é                                               |
-| ------------------------- | ------ | ----------------------------------------------------- |
-| `ToggleKey`               | `0x76` | Tecla de liga/desliga (F7)                            |
-| `AccelMps2` / `DecelMps2` | `1.5`  | Quanto a bike ganha e perde de velocidade por segundo |
-| `MaxKmh`                  | `65`   | Teto de velocidade                                    |
-| `HillFactor`              | `1.5`  | Peso das subidas (0 desliga)                          |
-| `MinRpm`                  | `10`   | Abaixo disso o CJ vai no embalo                       |
-| `ShowHud`                 | `1`    | Mostra cadência e velocidade na tela                  |
+| Key                       | Default | What it is                                         |
+| ------------------------- | ------- | -------------------------------------------------- |
+| `ToggleKey`               | `0x76`  | On/off key (F7)                                    |
+| `AccelMps2` / `DecelMps2` | `1.5`   | How fast the bike gains and loses speed per second |
+| `MaxKmh`                  | `65`    | Speed cap                                          |
+| `HillFactor`              | `1.5`   | How much climbs hurt (0 turns it off)              |
+| `MinRpm`                  | `10`    | Below this, CJ coasts                              |
+| `ShowHud`                 | `1`     | Shows cadence and speed on screen                  |
 
-### Modo teclado
+### Keyboard mode
 
-Para a Definitive Edition, ou se você não quiser instalar o `.asi`:
+For the Definitive Edition, or if you would rather not install the `.asi`:
 
 ```powershell
 pnpm start --output keys
 ```
 
-A ponte segura o W em cadência média e dá toques cada vez mais rápidos acima de 80 rpm. Ela
-começa **desarmada**: suba na bike, deixe o jogo em foco e aperte **F8** (ou o botão no painel).
-É menos preciso que o plugin, porque quem decide a velocidade é o jogo.
+The bridge holds W at moderate cadence and taps it faster and faster above 80 rpm. It starts
+**disarmed**: get on the bike, keep the game focused, and press **F8** (or the button in the
+dashboard). It is less precise than the plugin, because the game decides the speed.
 
 ### ANT+
 
@@ -147,81 +151,82 @@ começa **desarmada**: suba na bike, deixe o jogo em foco e aperte **F8** (ou o 
 pnpm start --source ant
 ```
 
-No Windows o pendrive precisa do driver WinUSB, instalado com o [Zadig](https://zadig.akeo.ie).
+On Windows the USB stick needs the WinUSB driver, installed with [Zadig](https://zadig.akeo.ie).
 
-### Sem sensor
+### No sensor
 
 ```powershell
 pnpm start --source sim
 ```
 
-Roda uma pedalada roteirizada (aquecimento, ritmo de cruzeiro e um sprint a cada dois minutos).
-No modo normal, o painel também tem um controle para simular a cadência na mão.
+Plays a scripted ride (warm-up, cruising pace and a sprint every two minutes). In normal mode, the
+dashboard also has a slider to simulate cadence by hand.
 
-## Desenvolvimento
+## Development
 
 ```bash
 pnpm install
-pnpm typecheck && pnpm lint && pnpm test   # tudo o que o CI roda
-pnpm dev                                   # ponte com o simulador, recarrega ao salvar
+pnpm typecheck && pnpm lint && pnpm test   # everything CI runs
+pnpm dev                                   # bridge with the simulator, reloads on save
 ```
 
 ```
 apps/
-  bridge/   ponte em Node 24 (TypeScript rodando direto, sem build)
-    src/domain/    regras puras: marcha virtual, filtro de cadência, pedalada, pacote UDP
-    src/sources/   ANT+ e simulador (o Bluetooth fica no painel)
-    src/outputs/   UDP para o plugin e teclado (agente PowerShell com SendInput)
-    src/http/      painel e API, só em localhost
-    public/        o painel
-  plugin/   PedalSA.asi em C++ sobre o plugin-sdk
-    src/           controle da bike, receptor UDP, HUD, .ini
-    test/          testes da lógica, sem precisar do jogo
-docs/       arquitetura e decisões
+  bridge/   Node 24 bridge (TypeScript runs directly, no build step)
+    src/domain/    pure rules: virtual gear, cadence filter, ride stats, UDP packet
+    src/sources/   ANT+ and simulator (Bluetooth lives in the dashboard)
+    src/outputs/   UDP to the plugin and keyboard (PowerShell agent with SendInput)
+    src/http/      dashboard and API, localhost only
+    public/        the dashboard
+  plugin/   PedalSA.asi in C++ on top of plugin-sdk
+    src/           bike control, UDP receiver, HUD, .ini
+    test/          logic tests that run without the game
+docs/       architecture and decisions
 ```
 
-A arquitetura, o formato do pacote UDP e as decisões estão em [`docs/`](docs/architecture.md).
+The architecture, the UDP packet format and the design decisions are in
+[`docs/`](docs/architecture.md).
 
-### Compilar o plugin
+### Build the plugin
 
-Em qualquer máquina com Docker (Mac, Linux, CI), com clang e MinGW:
+On any machine with Docker (Mac, Linux, CI), using clang and MinGW:
 
 ```bash
-pnpm build:plugin   # dist/PedalSA.asi e dist/PedalSA.ini
+pnpm build:plugin   # dist/PedalSA.asi and dist/PedalSA.ini
 ```
 
-No Windows, com o Visual Studio 2022 e um checkout do [plugin-sdk](https://github.com/DK22Pac/plugin-sdk):
+On Windows, with Visual Studio 2022 and a checkout of [plugin-sdk](https://github.com/DK22Pac/plugin-sdk):
 
 ```powershell
 cmake -S apps/plugin -B build/plugin -A Win32 -DPLUGIN_SDK_DIR=C:/dev/plugin-sdk
 cmake --build build/plugin --config Release
 ```
 
-## Estado
+## Status
 
-- ✅ Ponte testada de ponta a ponta com o simulador.
-- ✅ Plugin compila para Windows 32-bit e só depende de DLLs do sistema.
-- ✅ Lógica do plugin coberta por testes. O formato do pacote é conferido dos dois lados com os
-  mesmos bytes.
-- ⏳ **Falta o primeiro teste dentro do jogo.** Ele vai dizer se a sensação precisa de ajuste
-  (`AccelMps2`, `DecelMps2`, `HillFactor`) e confirmar a animação das pernas.
+- ✅ Bridge tested end to end with the simulator.
+- ✅ Plugin builds for 32-bit Windows and depends only on system DLLs.
+- ✅ Plugin logic covered by tests. Both sides check the packet format against the same bytes.
+- ⏳ **The first in-game test is still pending.** It will show whether the feel needs tuning
+  (`AccelMps2`, `DecelMps2`, `HillFactor`) and confirm the leg animation.
 
-Próximas ideias: rotas com checkpoints pelo mapa (Grove Street → topo da Mount Chiliad, com tempo e
-distância) e, em bikes inteligentes (FTMS), a ladeira do jogo virando carga de verdade na perna.
+Next ideas: routes with checkpoints across the map (Grove Street to the top of Mount Chiliad, with
+time and distance) and, on smart bikes (FTMS), turning the game's slopes into real resistance on
+your legs.
 
-## Créditos
+## Credits
 
-- [plugin-sdk](https://github.com/DK22Pac/plugin-sdk), de DK22Pac e da comunidade, que torna o
-  plugin possível.
-- [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), de ThirteenAG.
-- A leitura dos sensores Bluetooth veio do [Pedalasso](https://www.pedalasso.com.br).
+- [plugin-sdk](https://github.com/DK22Pac/plugin-sdk), by DK22Pac and the community, which makes
+  the plugin possible.
+- [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), by ThirteenAG.
+- The Bluetooth sensor parsing comes from [Pedalasso](https://www.pedalasso.com.br).
 
-## Aviso
+## Disclaimer
 
-Projeto pessoal e sem fins comerciais, feito para quem tem o jogo. Este repositório não contém
-nenhum arquivo do GTA San Andreas. GTA e Grand Theft Auto são marcas da Take-Two Interactive; este
-projeto não tem relação com a Rockstar Games nem com a Take-Two.
+A personal, non-commercial project for people who own the game. This repository contains no GTA
+San Andreas files. GTA and Grand Theft Auto are trademarks of Take-Two Interactive; this project
+is not affiliated with Rockstar Games or Take-Two.
 
-## Licença
+## License
 
-[MIT](LICENSE), para o código deste repositório.
+[MIT](LICENSE), for the code in this repository.
